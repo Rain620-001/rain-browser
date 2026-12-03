@@ -1,16 +1,16 @@
 # Rain Browser for Android
 
-[![Stars](https://img.shields.io/github/stars/rain620/rain-browser?label=Stars&logo=GitHub)](https://github.com/rain620/rain-browser)
-[![GitHub](https://img.shields.io/github/downloads/rain620/rain-browser/total?label=GitHub&logo=GitHub)](https://github.com/rain620/rain-browser/releases)
-[![license](https://img.shields.io/badge/License-GPLv2-blue.svg)](https://github.com/rain620/rain-browser/blob/main/LICENSE)
-[![build](https://img.shields.io/github/actions/workflow/status/rain620/rain-browser/build.yml)](https://github.com/rain620/rain-browser/actions/workflows/build.yml)
-[![release](https://img.shields.io/github/v/release/rain620/rain-browser)](https://github.com/rain620/rain-browser/releases)
+[![Stars](https://img.shields.io/github/stars/Rain620-001/rain-browser?label=Stars&logo=GitHub)](https://github.com/Rain620-001/rain-browser)
+[![GitHub](https://img.shields.io/github/downloads/Rain620-001/rain-browser/total?label=GitHub&logo=GitHub)](https://github.com/Rain620-001/rain-browser/releases)
+[![license](https://img.shields.io/badge/License-GPLv2-blue.svg)](https://github.com/Rain620-001/rain-browser/blob/main/LICENSE)
+[![build](https://img.shields.io/github/actions/workflow/status/Rain620-001/rain-browser/build.yml)](https://github.com/Rain620-001/rain-browser/actions/workflows/build.yml)
+[![release](https://img.shields.io/github/v/release/Rain620-001/rain-browser)](https://github.com/Rain620-001/rain-browser/releases)
 
 A secure and fully open-source, Chromium-based web browser with support for extensions, based on [Vanadium](https://github.com/GrapheneOS/Vanadium) by [GrapheneOS](https://github.com/GrapheneOS). Rain Browser is a fork of [Titanium Browser for Android](https://github.com/jqssun/android-titanium-browser) by [jqssun](https://github.com/jqssun). To maintain a fast and native experience for everyone, advanced features are modularized into [**Titanium Extension for Android**](https://github.com/jqssun/android-titanium-extension) by jqssun, which is bundled with the browser.
 
-For the latest builds, see [**Releases**](https://github.com/rain620/rain-browser/releases/latest).
+For the latest builds, see [**Releases**](https://github.com/Rain620-001/rain-browser/releases/latest).
 
-[<img height="48" alt="Get it on GitHub" src="https://img.shields.io/badge/Get_it_on-GitHub-181717?style=for-the-badge&logo=github">](https://github.com/rain620/rain-browser/releases/latest)
+[<img height="48" alt="Get it on GitHub" src="https://img.shields.io/badge/Get_it_on-GitHub-181717?style=for-the-badge&logo=github">](https://github.com/Rain620-001/rain-browser/releases/latest)
 
 <img alt="Rain Browser for Android" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" />
 
@@ -95,15 +95,15 @@ flowchart TD
 
 ## Building
 
-All releases are built using [Actions](https://github.com/rain620/rain-browser/actions). Current releases can also be attested using [GitHub CLI](https://github.com/cli/cli).
+All releases are built using [Actions](https://github.com/Rain620-001/rain-browser/actions). Current releases can also be attested using [GitHub CLI](https://github.com/cli/cli).
 
 ```shell
-gh attestation verify *.apk -R rain620/rain-browser
+gh attestation verify *.apk -R Rain620-001/rain-browser
 ```
 
 This repository provides the build script to compile on the latest Ubuntu, and may also work with other Linux distributions.
 
-To build these releases yourself via CI (e.g. GitHub Actions), fork this repository. Supply your `base64` encoded `keystore.jks` and `local.properties` (containing `keyAlias`, `keyPassword` and `storePassword`) to [**Repository secrets**](https://github.com/rain620/rain-browser/blob/main/.github/workflows/build.yml#L49-L50) under **Settings** > **Secrets and variables** > **Actions**. To generate a release, go to **Actions**, select **Build**, and select **Run workflow**. Under **Runner**, you can either use a GitHub-hosted runner by entering `ubuntu-latest`, or `self-hosted` for your own hardware.
+To build these releases yourself via CI (e.g. GitHub Actions), fork this repository. Supply your `base64` encoded `keystore.jks` and `local.properties` (containing `keyAlias`, `keyPassword` and `storePassword`) to [**Repository secrets**](https://github.com/Rain620-001/rain-browser/blob/main/.github/workflows/build.yml#L49-L50) under **Settings** > **Secrets and variables** > **Actions**. To generate a release, go to **Actions**, select **Build**, and select **Run workflow**. Under **Runner**, you can either use a GitHub-hosted runner by entering `ubuntu-latest`, or `self-hosted` for your own hardware.
 
 ## Credits
 

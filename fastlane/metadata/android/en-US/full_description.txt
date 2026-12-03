@@ -20,4 +20,4 @@ WebRTC IP Policy
 
 The bundled Titanium Extension for Android, by jqssun, is available at https://github.com/jqssun/android-titanium-extension
 
-Rain Browser for Android is a fork of Titanium Browser for Android (https://github.com/jqssun/android-titanium-browser) and is under the GPL-2.0 license at https://github.com/rain620/rain-browser
+Rain Browser for Android is a fork of Titanium Browser for Android (https://github.com/jqssun/android-titanium-browser) and is under the GPL-2.0 license at https://github.com/Rain620-001/rain-browser
