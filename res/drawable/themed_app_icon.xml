@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="90dp"
+    android:height="90dp"
+    android:viewportWidth="90"
+    android:viewportHeight="90">
+    <!-- Same coordinates as res/icon.svg, scaled to the 90x90 viewport -->
+    <group
+        android:scaleX="0.1375"
+        android:scaleY="0.1375"
+        android:translateX="9.8"
+        android:translateY="9.8">
+        <group>
+            <clip-path
+                android:pathData="M0,0H512V512H0Z M256,102C256,102 156,224 156,292A100,100 0 0,0 356,292C356,224 256,102 256,102Z"/>
+            <path
+                android:pathData="M106,354A150,48 0 1,1 406,354A150,48 0 1,1 106,354Z"
+                android:strokeColor="#000000"
+                android:strokeWidth="20"/>
+        </group>
+        <path
+            android:pathData="M256,102C256,102 156,224 156,292A100,100 0 0,0 356,292C356,224 256,102 256,102Z"
+            android:strokeColor="#000000"
+            android:strokeWidth="19"
+            android:strokeLineJoin="round"/>
+        <path
+            android:pathData="M194,294A62,62 0 0,0 246,353"
+            android:strokeColor="#000000"
+            android:strokeWidth="24"
+            android:strokeLineCap="round"/>
+    </group>
+</vector>

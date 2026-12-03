@@ -1,0 +1,4 @@
+# Build scripts run on Linux: keep LF line endings even on Windows checkouts.
+* text=auto eol=lf
+*.png binary
+*.jks binary
