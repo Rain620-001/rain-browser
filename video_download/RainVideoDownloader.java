@@ -22,6 +22,7 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.Icon;
 import android.media.MediaCodec;
 import android.media.MediaExtractor;
@@ -45,9 +46,13 @@ import org.xmlpull.v1.XmlPullParser;
 
 import org.chromium.base.ContextUtils;
 import org.chromium.chrome.browser.content.ContentUtils;
+import org.chromium.chrome.browser.ui.appmenu.AppMenuItemProperties;
+import org.chromium.components.browser_ui.styles.SemanticColorUtils;
 import org.chromium.components.embedder_support.contextmenu.ContextMenuParams;
 import org.chromium.components.embedder_support.util.UrlUtilities;
 import org.chromium.content_public.browser.WebContents;
+import org.chromium.ui.modelutil.MVCListAdapter.ListItem;
+import org.chromium.url.GURL;
 
 import java.io.BufferedOutputStream;
 import java.io.ByteArrayOutputStream;
@@ -131,6 +136,44 @@ public final class RainVideoDownloader {
         }
         String src = params.getSrcUrl().isValid() ? params.getSrcUrl().getSpec() : "";
         String pageUrl = params.getPageUrl().isValid() ? params.getPageUrl().getSpec() : "";
+        find(context, webContents, src, pageUrl);
+    }
+
+    /**
+     * Whether the page in {@code webContents} loaded a video that "Download video" in the app
+     * menu can find. Used for pages whose players replace the long-press menu with their own.
+     */
+    public static boolean pageHasVideo(WebContents webContents) {
+        if (webContents == null || webContents.isDestroyed()) return false;
+        return !collectCandidates("", "", RainMediaSniffer.getRequests(webContents)).isEmpty();
+    }
+
+    /** "Download video" in the app menu: finds the videos the current page loaded. */
+    public static void startForPage(Context context, WebContents webContents) {
+        final Context app = context.getApplicationContext();
+        if (webContents == null || webContents.isDestroyed()) {
+            toast(app, "Rain couldn't read this page.");
+            return;
+        }
+        GURL url = webContents.getVisibleUrl();
+        find(context, webContents, "", url != null && url.isValid() ? url.getSpec() : "");
+    }
+
+    /** Gives the app menu item its title and the color of the other menu icons. */
+    public static ListItem labelMenuItem(ListItem item, Context context) {
+        item.model.set(AppMenuItemProperties.TITLE, "Download video");
+        Drawable icon = item.model.get(AppMenuItemProperties.ICON);
+        if (icon != null) {
+            icon = icon.mutate();
+            icon.setTint(SemanticColorUtils.getDefaultIconColor(context));
+            item.model.set(AppMenuItemProperties.ICON, icon);
+        }
+        return item;
+    }
+
+    private static void find(
+            Context context, WebContents webContents, String src, String pageUrl) {
+        final Context app = context.getApplicationContext();
         final String title = webContents.getTitle();
         final String userAgent = browserUserAgent();
         final List<Candidate> candidates =

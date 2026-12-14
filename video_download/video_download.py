@@ -182,3 +182,60 @@ patch(POPULATOR,
                 mNativeDelegate.startDownload(mParams.getSrcUrl(), /* isMedia= */ true);
 ''',
       'RainVideoDownloader.start(mContext')
+
+# --- App menu: "Download video" for players that replace the long-press menu ----------
+
+patch('chrome/android/java/res/values/ids.xml',
+      '</resources>\n',
+      '    <item type="id" name="rain_download_video_menu_id" />\n</resources>\n',
+      'name="rain_download_video_menu_id"')
+
+RVD = 'org.chromium.chrome.browser.contextmenu.RainVideoDownloader'
+MENU = ('chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/'
+        'TabbedAppMenuPropertiesDelegate.java')
+with open(MENU, encoding='utf-8') as f:
+    menu = f.read()
+if 'R.id.rain_download_video_menu_id,' in menu:
+    print(f'already patched: {MENU}')
+else:
+    find_item = ('        if (shouldShowFindInPageItem(currentTab)) '
+                 'modelList.add(buildFindInPageItem(currentTab));\n')
+    if menu.count(find_item) < 1:
+        sys.exit(f'{MENU}: Find in page item not found')
+    menu = menu.replace(find_item, find_item + f'''
+        // Rain: Download video, when the page has loaded one.
+        if (currentTab != null
+                && !currentTab.isNativePage()
+                && {RVD}.pageHasVideo(currentTab.getWebContents())) {{
+            modelList.add(
+                    {RVD}.labelMenuItem(
+                            new ListItem(
+                                    AppMenuHandler.AppMenuItemType.STANDARD,
+                                    AppMenuItemUtils.buildModelForStandardMenuItem(
+                                            mContext,
+                                            getAppMenuItemTheme(),
+                                            R.id.rain_download_video_menu_id,
+                                            R.string.menu_find_in_page,
+                                            shouldShowIconBeforeItem()
+                                                    ? R.drawable.ic_file_download_24dp
+                                                    : Resources.ID_NULL,
+                                            isMenuIconAtStart())),
+                            mContext));
+        }}
+''')
+    with open(MENU, 'w', encoding='utf-8') as f:
+        f.write(menu)
+    print(f'patched: {MENU}')
+
+patch('chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java',
+      '        boolean currentTabIsNtp = isTabNtp(currentTab);\n',
+      f'''        boolean currentTabIsNtp = isTabNtp(currentTab);
+        // Rain: Download video.
+        if (id == R.id.rain_download_video_menu_id) {{
+            if (currentTab != null) {{
+                {RVD}.startForPage(this, currentTab.getWebContents());
+            }}
+            return true;
+        }}
+''',
+      f'{RVD}.startForPage(this')
