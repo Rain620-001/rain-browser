@@ -25,7 +25,7 @@ You can install extensions from the following sources:
 
 You can also install from local CRX (or ZIP) file in the options page of the built-in [**Titanium Extension for Android**](https://github.com/jqssun/android-titanium-extension). 
 
-Additionally, you can load an unpacked extension manually for testing purposes by navigating to [`chrome://extensions`](chrome://extensions). Enable **Developer mode**, select **Load unpacked**, and choose the folder containing the extension in the Storage Access Framework (SAF) picker. It may take a moment for the extension to load.
+Additionally, you can load an unpacked extension manually for testing purposes by navigating to [`chrome://extensions`](chrome://extensions). Enable **Developer mode**, select **Load unpacked**, and choose the folder containing the extension in the Storage Access Framework (SAF) picker. It may take a moment for the extension to load. After that, the browser starts the extension from a saved copy of its manifest instead of reading the folder at every launch. If you edit the extension's files, select **Reload** on its card in `chrome://extensions`.
 
 ### Using Extensions
 
@@ -38,6 +38,24 @@ For advanced features including external download manager, enhanced dark mode, a
 To send downloads to another app, such as Free Download Manager, ADM or 1DM, use the menu button <kbd>⋮</kbd>, then select **Settings**, **Downloads**, **External download manager**. Pick an app, or **Ask every time** to choose on each download. Apps marked **(share link)** only accept the link as shared text.
 
 Rain Browser passes the link, file name, user agent, referrer and, if **Send cookies to download manager** is on, the site's cookies. Cookies are needed for downloads from sites you are signed in to, and the chosen app can read them. Incognito downloads, `blob:` and `data:` links, and extension (`.crx`) files are always downloaded by the browser. If the chosen app is uninstalled, downloads go back to the browser.
+
+### Keep Site Data
+
+Normally the browser decides which sites may keep their saved data when the device is low on space: only installed, bookmarked or often-used sites are protected. To protect every site, use the menu button <kbd>⋮</kbd>, then select **Settings**, **Site settings**, and turn on **Keep site data** at the bottom. Sites that ask (with `navigator.storage.persist()`) are then told their data is kept until you clear it yourself. Turn it off to go back to the browser's choice.
+
+### New Tab Page Background
+
+To use your own picture, GIF or video behind the new tab page, use the menu button <kbd>⋮</kbd>, then select **Settings**, **Homepage**, **New tab page background**. After choosing a file, move and resize the frame to pick the part to show, then select **Set background**. Open new tab pages change right away. Select the same setting again to choose another file or remove the background.
+
+GIFs and videos are turned into a silent, looping video at up to 20 frames per second, and scaled down to 480p when the chosen part is 720p or larger. Only the first 60 seconds are used. The video only plays while the new tab page is on screen.
+
+### Downloading Videos
+
+Long-press a video and select **Download video**. This also works when the player covers the video with its own controls. A video that plays a single file is downloaded like any other file.
+
+Most sites stream videos in pieces instead (HLS or DASH), which a normal download can't save. For those, Rain Browser looks at the streams the page has loaded, asks which quality to save if there are several, downloads all the pieces, merges the video and audio, and saves an MP4 (or WebM) in **Download/Rain**. Progress and a **Cancel** button are shown in a notification. Let the video play for a few seconds first so the page has loaded its stream.
+
+Videos protected with DRM and live streams can't be downloaded. Some sites, such as YouTube, use their own streaming format, so their videos can't be found either. Downloads stop if Android closes the browser in the background.
 
 ### Debug URLs
 

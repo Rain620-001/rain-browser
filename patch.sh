@@ -170,6 +170,27 @@ sed -i 's|^#include "chrome/browser/ui/android/pdf/pdf_jni_headers/PdfUtils_jni.
 sed -i '/^bool ChromeDownloadManagerDelegate::InterceptDownloadIfApplicable($/,/^}$/ s|^  return false;$|#if BUILDFLAG(IS_ANDROID)\n  if (RainMaybeHandOffDownload(web_contents, url, user_agent, content_disposition, mime_type, is_transient)) {\n    return true;\n  }\n#endif\n&|' chrome/browser/download/chrome_download_manager_delegate.cc
 sed -i '/^ *<application /i\    <queries><intent><action android:name="android.intent.action.VIEW" /><data android:scheme="http" /></intent><intent><action android:name="android.intent.action.VIEW" /><data android:scheme="https" /></intent><intent><action android:name="android.intent.action.SEND" /><data android:mimeType="text/plain" /></intent></queries>' chrome/android/java/AndroidManifest.xml
 
+# workspaces: named windows that run side by side and share extensions
+source $SCRIPT_DIR/workspaces/workspaces.sh
+
+# site data: "Keep site data" switch in Settings > Site settings (persistent storage for every site)
+python3 $SCRIPT_DIR/site_data/keep_site_data.py || exit 1
+
+# new tab page: picture, GIF or video background (Settings > Homepage)
+source $SCRIPT_DIR/ntp_background/ntp_background.sh
+
+# startup: unpacked extensions in shared storage start from their saved manifest
+python3 $SCRIPT_DIR/startup/unpacked_extensions.py || exit 1
+
+# videos: "Download video" in the long-press menu, also for streamed videos
+source $SCRIPT_DIR/video_download/video_download.sh
+
+# tabs: "Snooze tab" in the tab switcher's long-press menu, and snoozing inactive tabs (Settings > Tabs)
+source $SCRIPT_DIR/tab_snooze/tab_snooze.sh
+
+# exit: "Exit" in the app menu, and "Delete on exit" in Settings > Privacy and security
+source $SCRIPT_DIR/delete_on_exit/delete_on_exit.sh
+
 # desktop: omnibox
 sed -i 's/is_desktop_android = !!BUILDFLAG(IS_DESKTOP_ANDROID);/is_desktop_android = false;/' components/omnibox/browser/zero_suggest_verbatim_match_provider.cc
 sed -i 's/is_android_mobile = is_android_any \&\& !is_android_desktop;/is_android_mobile = is_android_any \&\& is_android_desktop;/' components/omnibox/browser/autocomplete_result.cc

@@ -4,6 +4,14 @@ set_keys
 export VERSION=$(git -C vanadium describe --tags | grep -m1 -o '^[0-9]\+\(\.[0-9]\+\)\{3\}')
 export CHROMIUM_SOURCE=https://chromium.googlesource.com/chromium/src.git # https://github.com/chromium/chromium.git
 export DEBIAN_FRONTEND=noninteractive
+# git am (here and in the Vanadium hooks) records each patch as a commit,
+# which needs a name and email. Use a fixed one when git has none set.
+if ! git config user.name >/dev/null; then
+    export GIT_AUTHOR_NAME="Rain Browser Build" GIT_COMMITTER_NAME="Rain Browser Build"
+fi
+if ! git config user.email >/dev/null; then
+    export GIT_AUTHOR_EMAIL="build@localhost" GIT_COMMITTER_EMAIL="build@localhost"
+fi
 sudo apt-get update
 sudo apt-get install -y sudo lsb-release file nano git curl python3 python3-pillow imagemagick librsvg2-bin
 sudo dpkg --add-architecture i386; sudo apt-get update; sudo apt-get install -y libgcc-s1:i386

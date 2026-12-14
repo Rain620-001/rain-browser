@@ -6,10 +6,12 @@
 #include <string>
 
 #include "base/android/jni_android.h"
+#include "base/android/jni_string.h"
 #include "base/functional/bind.h"
 #include "base/strings/string_util.h"
 #include "chrome/browser/download/android/jni_headers/RainExternalDownload_jni.h"  // nogncheck
 #include "content/public/browser/browser_context.h"
+#include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/storage_partition.h"
 #include "content/public/browser/web_contents.h"
 #include "net/cookies/canonical_cookie.h"
@@ -83,7 +85,9 @@ bool RainMaybeHandOffDownload(content::WebContents* web_contents,
     return true;
   }
 
-  context->GetDefaultStoragePartition()
+  // The tab's own storage: each workspace has its own cookies.
+  web_contents->GetPrimaryMainFrame()
+      ->GetStoragePartition()
       ->GetCookieManagerForBrowserProcess()
       ->GetCookieList(url, net::CookieOptions::MakeAllInclusive(),
                       net::CookiePartitionKeyCollection(),
